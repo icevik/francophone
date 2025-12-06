@@ -1,0 +1,76 @@
+/* Theme: Light - Shared tokens used across the app */
+:root {
+  /* Primitives */
+  --bg: #ffffff;
+  --bg-soft: #f6f7f8;
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+
+  --text: #111827; /* slate-900 */
+  --text-primary: var(--text);
+  --text-secondary: #6b7280; /* slate-500 */
+  --text-muted: #9ca3af; /* slate-400 */
+  --text-dark: var(--text);
+
+  --border-light: #e5e7eb; /* slate-200 */
+
+  /* Brand */
+  --primary: #7c3aed; /* violet-600 */
+  --primary-dark: #6d28d9; /* violet-700 */
+  --primary-light: #a78bfa; /* violet-300 */
+  --primary-gradient: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+
+  /* App background (used in styles.css) */
+  --bg-main: var(--bg);
+}
+
+/* Neutralize dark animated background from styles.css */
+body::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Base text color override for light theme */
+body { color: var(--text-primary) !important; background: var(--bg-main) !important; }
+
+/* Cards default look for light */
+.card, .response .card, .transcript, .conversation-header {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border-light) !important;
+  box-shadow: none !important;
+}
+
+/* Section titles should not use gradient text in light theme */
+section h2 { 
+  background: none !important; 
+  background-clip: initial !important; 
+  -webkit-background-clip: initial !important; 
+  -webkit-text-fill-color: initial !important; 
+  color: var(--text-primary) !important; 
+}
+
+/* Keep global buttons neutral for light theme while preserving component-specific styles */
+button {
+  background: var(--bg) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-light) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+}
+
+button:hover { background: var(--bg-soft) !important; }
+
+/* Allow explicit component buttons (like .cta-button-modern) to style themselves */
+.cta-button-modern { all: unset; }
+.cta-button-modern { 
+  display: inline-flex; align-items: center; gap: .75rem; 
+  padding: 1rem 2rem; border-radius: 12px; cursor: pointer; 
+  background: rgba(255,255,255,.95); border: 1px solid var(--border-light);
+  color: var(--text-primary); 
+}
+.cta-button-modern:hover { background: #fff; }
+
+/* Sidebar tokens consumers */
+.sidebar { background: var(--bg) !important; color: var(--text-primary) !important; }
+.nav-item { color: var(--text-secondary) !important; }
+.nav-item:hover, .nav-item.active { background: var(--bg-soft) !important; color: var(--text-primary) !important; }

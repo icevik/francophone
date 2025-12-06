@@ -1,0 +1,339 @@
+// ---------------------------------------------------------------------------
+// ÇOK SEVDİĞİM BERKAYCIM
+// 
+// bir projede Berkay diye bir stajyerimiz vardı.
+// zeki, aşırı heyecanlı bir çocuktu. aynı anda iki iş yapabiliyordu
+// Çocuğa "Development veritabanını temizle" dedik.
+// Berkay yanlışlıkla Production veritabanına "DROP TABLE Users" attı.
+// 
+// Ofiste 10 saniyelik o ölüm sessizliğini asla unutamam.
+// şefin gözünden süzülen o tek damla yaşı gördüm.
+// Berkay şu an nerede bilmiyorum ama umarım mutlusundur, çünkü 2dk içerisinde
+// tüm developer ekibi sistemi geri ayağa kaldırdık ve politikaları güncelledik
+// 
+// neyse
+// Lütfen migration atarken Berkay olmayın.
+// Önce yedek alın, sonra dua edin, sonra Enter'a basın.
+// ---------------------------------------------------------------------------
+
+// Prisma schema for Francophone AI
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  passwordHash  String
+  level         String         @default("A1")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  conversations Conversation[]
+  flashcards    Flashcard[]
+  userProgress  UserProgress?
+  scenarios     Scenario[]
+}
+
+model Conversation {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id])
+  title       String
+  scenario    String?
+  customTopic String?
+  level       String?
+  type        String    @default("regular") // regular, live_conversation
+  status      String    @default("active")  // active, completed
+  transcript  String?
+  duration    Int?      // in seconds
+  metadata    Json?     // keyWords, corrections, etc.
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+  messages    Message[]
+}
+
+model Message {
+  id             String        @id @default(cuid())
+  conversationId String
+  conversation   Conversation  @relation(fields: [conversationId], references: [id])
+  timestamp      DateTime      @default(now())
+  sender         String
+  userAudioUrl   String?
+  userTranscript String?
+  aiResponseJson Json?
+  aiAudioUrl     String?
+}
+
+model Flashcard {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id])
+  wordFrench      String
+  wordTurkish     String
+  exampleSentence String?
+  audioUrl        String?
+  deck            String   @default("default")
+  srsLevel        Int      @default(0)
+  nextReviewAt    DateTime
+  createdAt       DateTime @default(now())
+  // Advanced metadata
+  ipa             String?
+  pos             String?   // part of speech
+  tags            Json?
+  imageUrl        String?
+  synonyms        Json?
+  antonyms        Json?
+  isFavorite      Boolean  @default(false)
+  notes           String?
+  archived        Boolean  @default(false)
+}
+
+model UserProgress {
+  id                String  @id @default(cuid())
+  userId            String  @unique
+  user              User    @relation(fields: [userId], references: [id])
+  wordsLearned      Int     @default(0)
+  streak            Int     @default(0)
+  totalPracticeTime Int     @default(0)
+  xp                Int     @default(0)
+  level             Int     @default(1)
+  lastActivityDate  DateTime? @default(now())
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  userId      String
+  achievementType String
+  unlockedAt  DateTime @default(now())
+  progress    Int      @default(0)
+  completed   Boolean  @default(false)
+  
+  @@unique([userId, achievementType])
+}
+
+model WritingSubmission {
+  id            String   @id @default(cuid())
+  userId        String
+  originalText  String
+  correctedText String?
+  level         String
+  topic         String?
+  score         Float?
+  feedback      Json?
+  createdAt     DateTime @default(now())
+}
+
+model ExerciseSession {
+  id              String   @id @default(cuid())
+  userId          String
+  exerciseType    String              // "mixed" olabilir
+  types           Json?               // ["fill_blank", ...]
+  topics          Json?               // ["temps_passe_compose", ...]
+  level           String?
+  scenario        String?
+  knownMode       String?             // known | unknown | mixed
+  totalQuestions  Int
+  correctAnswers  Int
+  score           Float
+  durationSec     Int?                // oturum süresi
+  metadata        Json?               // cihaz, versiyon, vb.
+  completedAt     DateTime @default(now())
+  questions       ExerciseQuestion[]
+}
+
+model ExerciseQuestion {
+  id          String   @id @default(cuid())
+  sessionId   String
+  session     ExerciseSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  type        String
+  prompt      String
+  options     Json?
+  correct     String?
+  explanation String?
+  topicKey    String?
+  difficulty  Int?     // 1–5
+  order       Int
+  answer      ExerciseAnswer?
+  createdAt   DateTime @default(now())
+}
+
+model ExerciseAnswer {
+  id          String   @id @default(cuid())
+  questionId  String   @unique
+  question    ExerciseQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  userAnswer  String?
+  correct     Boolean
+  timeMs      Int?
+  createdAt   DateTime @default(now())
+}
+
+model Topic {
+  key         String  @id            // örn: "temps_passe_compose"
+  name        String
+  parentKey   String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model UserTopicStat {
+  id            String  @id @default(cuid())
+  userId        String
+  topicKey      String
+  knownScore    Int     @default(0)  // 0–100
+  unknownScore  Int     @default(0)
+  lastPracticed DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  @@unique([userId, topicKey])
+  @@index([userId])
+  @@index([topicKey])
+}
+
+model ReviewLog {
+  id         String   @id @default(cuid())
+  userId     String
+  cardId     String
+  known      Boolean
+  reviewedAt DateTime @default(now())
+}
+
+model Scenario {
+  id              String   @id @default(cuid())
+  userId          String?
+  user            User?    @relation(fields: [userId], references: [id])
+  title           String
+  description     String
+  level           String
+  category        String
+  icon            String?
+  vocabulary      Json     // Array of words
+  situations      Json     // Array of situations
+  sampleDialogue  String?
+  goals           Json?    // Learning goals
+  estimatedTime   Int?     // in minutes
+  difficulty      Int      @default(3) // 1-5 stars
+  isOfficial      Boolean  @default(false)
+  isFavorite      Boolean  @default(false)
+  usageCount      Int      @default(0)
+  lastUsedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@index([userId])
+  @@index([category])
+  @@index([level])
+}
+
+model PronunciationRecord {
+  id              String   @id @default(cuid())
+  userId          String
+  conversationId  String?
+  expectedText    String
+  actualText      String
+  score           Int      // 0-100
+  accuracy        Float    // 0-100
+  phoneticData    Json?    // Detailed phonetic analysis
+  errors          Json?    // Array of errors
+  suggestions     Json?    // Array of suggestions
+  audioUrl        String?
+  createdAt       DateTime @default(now())
+  
+  @@index([userId])
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model GrammarRecord {
+  id              String   @id @default(cuid())
+  userId          String
+  conversationId  String?
+  text            String
+  level           String
+  score           Int      // 0-100
+  errors          Json     // Array of grammar errors
+  corrections     Json     // Array of corrections
+  categories      Json     // Errors by category
+  suggestions     Json?    // Improvement suggestions
+  createdAt       DateTime @default(now())
+  
+  @@index([userId])
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+model PersonalVocabulary {
+  id              String   @id @default(cuid())
+  userId          String
+  word            String
+  translation     String
+  context         String?  // Sentence where it was learned
+  conversationId  String?
+  pronunciation   String?  // IPA
+  difficulty      Int      @default(3) // 1-5
+  mastery         Int      @default(0) // 0-100
+  timesReviewed   Int      @default(0)
+  lastReviewedAt  DateTime?
+  nextReviewAt    DateTime
+  notes           String?
+  tags            Json?
+  audioUrl        String?
+  imageUrl        String?
+  examples        Json?    // Array of example sentences
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  @@unique([userId, word])
+  @@index([userId])
+  @@index([nextReviewAt])
+  @@index([mastery])
+}
+
+model ConversationAnalytics {
+  id                    String   @id @default(cuid())
+  userId                String
+  conversationId        String   @unique
+  duration              Int      // seconds
+  wordCount             Int
+  averagePronunciation  Float?   // 0-100
+  averageGrammar        Float?   // 0-100
+  vocabularyLearned     Int      @default(0)
+  errorsCount           Int      @default(0)
+  improvementAreas      Json?    // Array of areas to improve
+  achievements          Json?    // Unlocked achievements
+  createdAt             DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model LearningProgress {
+  id                      String   @id @default(cuid())
+  userId                  String   @unique
+  totalConversations      Int      @default(0)
+  totalDuration           Int      @default(0) // seconds
+  averagePronunciation    Float    @default(0) // 0-100
+  averageGrammar          Float    @default(0) // 0-100
+  vocabularySize          Int      @default(0)
+  currentStreak           Int      @default(0)
+  longestStreak           Int      @default(0)
+  weeklyGoal              Int      @default(3) // conversations per week
+  weeklyProgress          Int      @default(0)
+  monthlyStats            Json?    // Monthly breakdown
+  skillBreakdown          Json?    // Pronunciation, grammar, vocabulary scores
+  lastActivityDate        DateTime @default(now())
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+  
+  @@index([userId])
+}

@@ -1,0 +1,322 @@
+/* Modern Professional Theme */
+:root {
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --secondary: #06B6D4;
+  --bg: #FFFFFF;
+  --bg-soft: #F9FAFB;
+  --bg-card: #FFFFFF;
+  --text: #111827;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --success: #10B981;
+  --warning: #F59E0B;
+  --error: #EF4444;
+  --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  background: var(--bg) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.logo {
+  border-bottom: 1px solid var(--border) !important;
+  padding: 1.5rem !important;
+}
+
+.logo h1 {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: var(--primary) !important;
+  margin: 0 !important;
+}
+
+.nav-item {
+  background: transparent !important;
+  color: var(--text) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  margin: 0.25rem 0.75rem !important;
+  padding: 0.75rem 1rem !important;
+  transition: all 0.2s !important;
+}
+
+.nav-item:hover {
+  background: var(--bg-soft) !important;
+}
+
+.nav-item.active {
+  background: var(--primary) !important;
+  color: white !important;
+  border-left: none !important;
+}
+
+.nav-icon {
+  display: none !important;
+}
+
+/* Main content */
+.main-content {
+  background: var(--bg-soft) !important;
+}
+
+/* Cards */
+.stat-card,
+.history-sidebar,
+.history-content,
+.exercise-card,
+.feedback-section,
+.writing-area textarea,
+.flashcard-front,
+.flashcard-back,
+.waveform-container,
+.scenario-card,
+.achievement-card,
+.conversation-summary {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* Buttons */
+button,
+.cta-button,
+.audio-button,
+.response-button,
+.text-submit-button,
+.back-button,
+.action-button,
+.stop-button,
+.record-button {
+  background: var(--primary) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 8px !important;
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.2s !important;
+  box-shadow: var(--shadow) !important;
+}
+
+button:hover,
+.cta-button:hover,
+.audio-button:hover,
+.response-button:hover,
+.text-submit-button:hover,
+.back-button:hover,
+.action-button:hover,
+.stop-button:hover,
+.record-button:hover {
+  background: var(--primary-hover) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+button:disabled {
+  background: var(--text-muted) !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+}
+
+.secondary,
+.action-button.secondary {
+  background: var(--bg-soft) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.secondary:hover,
+.action-button.secondary:hover {
+  background: var(--border) !important;
+}
+
+.record-button.recording {
+  background: var(--error) !important;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite !important;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Progress bars */
+.progress-bar,
+.xp-bar {
+  background: var(--bg-soft) !important;
+  border-radius: 9999px !important;
+  overflow: hidden !important;
+}
+
+.progress-fill,
+.xp-fill {
+  background: linear-gradient(90deg, var(--primary), var(--secondary)) !important;
+  transition: width 0.3s !important;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  color: var(--text) !important;
+  font-weight: 700 !important;
+}
+
+.subtitle,
+.activity-time,
+.stat-label,
+.analytics-label,
+.word-count,
+.text-input-hint {
+  color: var(--text-muted) !important;
+}
+
+/* Stats */
+.stat-card {
+  transition: transform 0.2s !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.stat-icon {
+  font-size: 2rem !important;
+  filter: grayscale(0) !important;
+}
+
+/* Level card */
+.level-card {
+  background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* Scenarios */
+.scenario-card {
+  transition: all 0.2s !important;
+  cursor: pointer !important;
+}
+
+.scenario-card:hover {
+  border-color: var(--primary) !important;
+  box-shadow: var(--shadow-lg) !important;
+  transform: translateY(-2px) !important;
+}
+
+.scenario-card.selected {
+  border-color: var(--primary) !important;
+  background: linear-gradient(to bottom right, var(--bg-card), #EEF2FF) !important;
+}
+
+/* Exercises */
+.option-button {
+  border: 2px solid var(--border) !important;
+  background: var(--bg-card) !important;
+  transition: all 0.2s !important;
+}
+
+.option-button:hover:not(:disabled) {
+  border-color: var(--primary) !important;
+  background: var(--bg-soft) !important;
+}
+
+.option-button.selected {
+  border-color: var(--primary) !important;
+  background: #EEF2FF !important;
+}
+
+.option-button.correct {
+  border-color: var(--success) !important;
+  background: #D1FAE5 !important;
+}
+
+.option-button.incorrect {
+  border-color: var(--error) !important;
+  background: #FEE2E2 !important;
+}
+
+/* Toast */
+.toast {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+.toast-success {
+  border-left: 4px solid var(--success) !important;
+}
+
+.toast-error {
+  border-left: 4px solid var(--error) !important;
+}
+
+.toast-warning {
+  border-left: 4px solid var(--warning) !important;
+}
+
+.toast-info {
+  border-left: 4px solid var(--primary) !important;
+}
+
+/* Waveform */
+.waveform-container {
+  background: var(--bg-card) !important;
+}
+
+/* Input fields */
+input,
+textarea,
+select {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 0.75rem !important;
+  background: var(--bg-card) !important;
+  color: var(--text) !important;
+  transition: all 0.2s !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1) !important;
+}
+
+/* Hide decorative icons but keep functional ones */
+.empty-icon,
+.completion-icon {
+  display: none !important;
+}
+
+.stat-icon,
+.activity-icon,
+.action-icon {
+  display: inline-block !important;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s !important;
+}

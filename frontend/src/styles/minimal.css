@@ -1,0 +1,137 @@
+/* Minimal theme overrides */
+:root {
+  --bg: #ffffff;
+  --bg-soft: #f6f7f8;
+  --text: #111827;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --primary: #111827;
+  /* Map existing dark variables to light equivalents */
+  --bg-main: var(--bg);
+  --bg-card: #ffffff;
+  --bg-elevated: #ffffff;
+  --text-primary: var(--text);
+  --text-secondary: var(--muted);
+  --text-muted: var(--muted);
+  --text-dark: var(--text);
+  --border-light: var(--border);
+  --primary-dark: #0f172a;
+  --primary-light: #374151;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Remove gradients, heavy shadows, strong colors */
+* { box-shadow: none !important; }
+
+a, button { color: var(--text); }
+
+/* Kill animated background from styles.css */
+body::before { content: none !important; display: none !important; }
+
+/* Basic layout so sidebar/main works without sophisticated.css */
+.app { background: var(--bg) !important; }
+.sidebar {
+  width: 240px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.main-content { background: var(--bg) !important; }
+
+/* Sidebar */
+.sidebar {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  box-shadow: none !important;
+  border-right: 1px solid var(--border);
+}
+.logo { border-bottom: 1px solid var(--border); }
+
+.nav-item { background: transparent !important; color: var(--text) !important; }
+.nav-item:hover { background: var(--bg-soft) !important; }
+.nav-item.active { background: var(--bg-soft) !important; border-left: 3px solid var(--text); }
+.nav-icon { display: none !important; }
+
+/* Main content */
+.main-content { background: var(--bg) !important; }
+
+/* Cards and containers */
+.stat-card,
+.history-sidebar,
+.history-content,
+.exercise-card,
+.level-card,
+.achievements-section .achievement-card,
+.feedback-section,
+.writing-prompt,
+.writing-area textarea,
+.flashcard-front,
+.flashcard-back,
+.waveform-container {
+  background: var(--bg) !important;
+  border: 1px solid var(--border) !important;
+}
+
+/* Remove colored emphasis bars */
+.message-transcript,
+.message-response,
+.correction-item,
+.exercise-explanation.correct,
+.exercise-explanation.incorrect {
+  border-left: 0 !important;
+}
+
+/* Neutralize progress bars */
+.progress-bar, .xp-bar, .progress-fill, .xp-fill { background: var(--border) !important; }
+.progress-fill, .xp-fill { background: #cfd2d6 !important; }
+
+/* Buttons */
+button, .cta-button, .audio-button, .response-button, .text-submit-button, .back-button, .action-button, .stop-button, .record-button {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+button:hover, .cta-button:hover, .audio-button:hover, .response-button:hover, .text-submit-button:hover, .back-button:hover, .action-button:hover, .stop-button:hover, .record-button:hover {
+  background: var(--bg-soft) !important;
+}
+.scenario-badge { background: var(--bg-soft) !important; color: var(--text) !important; box-shadow: none !important; }
+/* Remove ripple/shine pseudo-elements from global buttons */
+button::before, .cta-button::before { content: none !important; display: none !important; }
+.record-button.recording { animation: none !important; }
+
+/* Typography */
+h1, h2, h3, h4 { color: var(--text); font-weight: 600; }
+.conversation-header, .transcript, .response .card { border: 1px solid var(--border) !important; box-shadow: none !important; background: var(--bg) !important; }
+/* Remove gradient text from section titles */
+section h2 { background: none !important; background-clip: initial !important; -webkit-background-clip: initial !important; -webkit-text-fill-color: initial !important; color: var(--text) !important; }
+.subtitle, .activity-time, .stat-label, .analytics-label, .word-count, .text-input-hint { color: var(--muted) !important; }
+
+/* Hide decorative icons */
+.stat-icon, .activity-icon, .completion-icon, .achievement-icon, .empty-icon { display: none !important; }
+
+/* Gamification neutral */
+.level-card { border: 1px solid var(--border) !important; color: var(--text) !important; }
+.xp-fill { background: #cfd2d6 !important; }
+
+/* Conversation summary */
+.conversation-summary { border: 1px solid var(--border) !important; }
+
+/* Scenarios */
+.scenario-card { border: 1px solid var(--border) !important; }
+.scenario-card.selected { background: var(--bg-soft) !important; border-color: var(--border) !important; }
+
+/* Tables/lists */
+.option-button.selected, .option-button.correct, .option-button.incorrect { background: var(--bg-soft) !important; border-color: var(--border) !important; }
+.option-letter, .option-icon { display: none !important; }
+
+/* Flashcards */
+.flashcard-front { background: var(--bg) !important; color: var(--text) !important; }
+
+/* Toast */
+.toast { border: 1px solid var(--border) !important; }
+.toast-success, .toast-error, .toast-warning, .toast-info { border-left: 1px solid var(--border) !important; }

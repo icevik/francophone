@@ -1,0 +1,57 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: francophone_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: francophone
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    container_name: francophone_backend
+    env_file:
+      - ./.env
+    environment:
+      # Docker için db host'u kullan
+      - PORT=7777
+      - DATABASE_URL=postgresql://postgres:postgres@db:5432/francophone?schema=public
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - OPENAI_MODEL=${OPENAI_MODEL}
+      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+      - NODE_ENV=production
+    ports:
+      - "7777:7777"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: sh -c "npx prisma db push --accept-data-loss && node prisma/seed.js && npm start"
+
+  frontend:
+    build: ./frontend
+    container_name: francophone_frontend
+    environment:
+      - VITE_BACKEND_HTTP_URL=http://localhost:7777
+      - VITE_BACKEND_WS_URL=ws://localhost:7777
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    # Nginx serves the built static files in production; no bind mounts or dev command
+
+volumes:
+  db_data:
+  backend_node_modules:
+  frontend_node_modules:
