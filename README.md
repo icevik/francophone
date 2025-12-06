@@ -20,6 +20,48 @@
 
 Francophone AI, klasik flashcard sistemi ile yapay zeka destekli konuşma pratiğini birleştiren kapsamlı bir Fransızca öğrenme platformudur. Spaced Repetition System (SRS) algoritması, sesli konuşma pratiği ve kişiselleştirilmiş öğrenme deneyimi sunar.
 
+## 📸 Platform Görüntüleri
+
+<details>
+<summary><b>🎴 Kelime Kartları</b></summary>
+<br>
+
+![Kelime Kartları](platforma_bakis/kelime_kartlari_sekmesi_v2.png)
+
+</details>
+
+<details>
+<summary><b>💬 Konuşma Pratiği</b></summary>
+<br>
+
+![Konuşma Sekmesi](platforma_bakis/konusma_sekmesi_v2.png)
+
+</details>
+
+<details>
+<summary><b>🎙️ Canlı Konuşma</b></summary>
+<br>
+
+![Canlı Konuşma](platforma_bakis/canli_konusma.png)
+
+</details>
+
+<details>
+<summary><b>🎭 Senaryolar</b></summary>
+<br>
+
+![Senaryolar](platforma_bakis/senaryolar_sekmesi.png)
+
+</details>
+
+<details>
+<summary><b>📝 Alıştırmalar</b></summary>
+<br>
+
+![Alıştırmalar](platforma_bakis/alistirmalar_v2.png)
+
+</details>
+
 ## ✨ Özellikler
 
 ### 🎴 Akıllı Flashcard Sistemi
@@ -59,8 +101,8 @@ Francophone AI, klasik flashcard sistemi ile yapay zeka destekli konuşma prati�
 
 ### 1. Projeyi Klonlayın
 ```bash
-git clone https://github.com/kullanici/francophone-ai.git
-cd francophone-ai
+git clone https://github.com/icevik/francophone.git
+cd francophone
 ```
 
 ### 2. Ortam Değişkenlerini Ayarlayın
